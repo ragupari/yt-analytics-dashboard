@@ -103,11 +103,11 @@ Trained on YouTube metadata from multiple categories.
 
 ## 🌟 Project Contributors
 
-| GitHub Profile Pic                                                   | Name                  | University                  |
-| -------------------------------------------------------------------- | --------------------- | --------------------------- |
-| ![ragupari](https://github.com/ragupari.png?size=40)                 | Parishith Ragumar     | CSE, University of Moratuwa |
-| ![birunthabanr](https://github.com/birunthabanr.png?size=40)         | Birunthaban Rajendram | CSE, University of Moratuwa |
-| ![DonaldAadithiyan](https://github.com/DonaldAadithiyan.png?size=40) | Donald Aadithiyan     | CSE, University of Moratuwa |
+| GitHub Profile Pic                                                   | Name                  | University                  | GitHub Link                                              |
+| -------------------------------------------------------------------- | --------------------- | --------------------------- | -------------------------------------------------------- |
+| ![ragupari](https://github.com/ragupari.png?size=40)                 | Parishith Ragumar     | CSE, University of Moratuwa | [@ragupari](https://github.com/ragupari)                 |
+| ![birunthabanr](https://github.com/birunthabanr.png?size=40)         | Birunthaban Rajendram | CSE, University of Moratuwa | [@birunthabanr](https://github.com/birunthabanr)         |
+| ![DonaldAadithiyan](https://github.com/DonaldAadithiyan.png?size=40) | Donald Aadithiyan     | CSE, University of Moratuwa | [@DonaldAadithiyan](https://github.com/DonaldAadithiyan) |
 
 ---
 
