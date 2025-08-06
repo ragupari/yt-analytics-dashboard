@@ -1,0 +1,16 @@
+# Backend
+Flask
+pandas
+numpy
+scikit-learn
+xgboost
+lightgbm
+catboost
+pickle5
+
+# Frontend
+streamlit
+requests
+
+# Optional - fixes Arrow serialization warnings
+pyarrow
