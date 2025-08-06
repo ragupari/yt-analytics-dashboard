@@ -3,6 +3,7 @@ import calendar
 import numpy as np
 import requests
 import pandas as pd
+import datetime
 
 # --- Category Mapping ---
 category_map = {
@@ -44,7 +45,6 @@ if st.session_state.submitted:
             "🎬 Category",
             "👥 Subscribers",
             "👍 Initial Likes",
-            "👁️ Initial Views"
         ],
         "Value": [
             f"{st.session_state.year}-{st.session_state.month_index:02}-{st.session_state.day:02}",
@@ -52,7 +52,6 @@ if st.session_state.submitted:
             st.session_state.definition,
             f"{st.session_state.category_name} (ID: {st.session_state.category_id})",
             st.session_state.subscribers,
-            st.session_state.initial_likes,
             st.session_state.initial_views
         ]
     }
@@ -97,23 +96,23 @@ else:
     col1, col2, col3 = st.columns(3)
     with col1:
         year = st.selectbox("Year", list(range(2024, 2026)),
-                            index=list(range(2024, 2026)).index(st.session_state.get("year", 2024)))
+                            index=list(range(2024, 2026)).index(st.session_state.get("year", datetime.datetime.now().year)))
     with col2:
         month_names = list(calendar.month_name)[1:]
-        default_month = st.session_state.get("month_index", 1)
+        default_month = st.session_state.get("month_index", datetime.datetime.now().month)
         month = st.selectbox("Month", month_names, index=default_month - 1)
         month_index = month_names.index(month) + 1
     with col3:
-        default_day = st.session_state.get("day", 1)
+        default_day = st.session_state.get("day", datetime.datetime.now().day)
         day = st.selectbox("Day", list(range(1, calendar.monthrange(year, month_index)[1] + 1)),
                            index=default_day - 1)
 
     # --- Time Fields ---
     col4, col5 = st.columns(2)
     with col4:
-        hour = st.selectbox("Hour (0-23)", list(range(0, 24)), index=st.session_state.get("hour", 14))
+        hour = st.selectbox("Hour (0-23)", list(range(0, 24)), index=st.session_state.get("hour", datetime.datetime.now().hour))
     with col5:
-        minute = st.selectbox("Minute (0-59)", list(range(0, 60)), index=st.session_state.get("minute", 30))
+        minute = st.selectbox("Minute (0-59)", list(range(0, 60)), index=st.session_state.get("minute", datetime.datetime.now().minute))
 
     # --- Definition & Category ---
     col6, col7 = st.columns(2)
@@ -126,14 +125,11 @@ else:
         category_id = category_map[category_name]
 
     # --- Subscribers, Likes, Views ---
-    col8, col9, col10 = st.columns(3)
+    col8, col9 = st.columns(2)
     with col8:
         subscribers = st.number_input("Current Subscribers", min_value=0,
                                       value=st.session_state.get("subscribers", 1000), step=100)
     with col9:
-        initial_likes = st.number_input("Current Likes", min_value=0,
-                                        value=st.session_state.get("initial_likes", 100), step=10)
-    with col10:
         initial_views = st.number_input("Current Views", min_value=0,
                                         value=st.session_state.get("initial_views", 100), step=10)
 
@@ -149,7 +145,6 @@ else:
         st.session_state.category_name = category_name
         st.session_state.category_id = category_id
         st.session_state.subscribers = subscribers
-        st.session_state.initial_likes = initial_likes
         st.session_state.initial_views = initial_views
 
         feature_vector = [
